@@ -11,6 +11,8 @@ jobs:
           mkdir -p jni/mod
           cp -r "$(dirname "$(find aml -name amlmod.h | head -n1)")"/. jni/mod/
           find aml -name iaml.h -exec cp -n {} jni/mod/ \;
+          find aml -name logger.cpp -exec cp -n {} jni/mod/ \;
+          find aml -name config.cpp -exec cp -n {} jni/mod/ \;
           ls jni/mod
       - uses: nttld/setup-ndk@v1
         with:
