@@ -1,4 +1,4 @@
-// RTShadowLite v1.3 - AML mod untuk GTA SA Android (libGTASA.so), 32-bit & 64-bit
+// RTShadowLite v1.4 - AML mod untuk GTA SA Android (libGTASA.so), 32-bit & 64-bit
 #include <mod/amlmod.h>
 #include <mod/logger.h>
 #include <mod/config.h>
@@ -7,7 +7,7 @@
 #include <cmath>
 #include "shadow_logic.h"
 
-MYMOD(net.rtshadowlite, RTShadowLite, 1.3, local)
+MYMOD(net.rtshadowlite, RTShadowLite, 1.4, local)
 
 static uintptr_t       pGTASA;
 static void*           hGTASA;
@@ -92,9 +92,11 @@ static void* Sym(const char* s) {
     return p;
 }
 
-extern "C" void OnModLoad()
+// visibility("default") WAJIB: agar AML bisa menemukan fungsi ini di dalam .so
+extern "C" __attribute__((visibility("default"))) void OnModLoad()
 {
     logger->SetTag("RTShadowLite");
+    logger->Info("OnModLoad dipanggil");
     modCfg = new Config("RTShadowLite");
     pGTASA = aml->GetLib("libGTASA.so");
     hGTASA = (void*)aml->GetLibHandle("libGTASA.so");
