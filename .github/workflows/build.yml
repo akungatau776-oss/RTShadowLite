@@ -5,6 +5,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Ambil header AML
+        run: |
+          git clone --depth 1 https://github.com/RusJJ/AndroidModLoader aml
+          mkdir -p jni/mod
+          cp -r "$(dirname "$(find aml -name amlmod.h | head -n1)")"/. jni/mod/
+          find aml -name iaml.h -exec cp -n {} jni/mod/ \;
+          ls jni/mod
       - uses: nttld/setup-ndk@v1
         with:
           ndk-version: r26d
